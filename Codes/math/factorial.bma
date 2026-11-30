@@ -1,0 +1,16 @@
+BMA_Pro: factorial .
+
+function: fact(n = integer) return integer .
+    variable: r = integer .
+    r = 1 .
+    for i = 1 to n do
+        r = r * i .
+    end_for .
+    return r .
+end_func .
+
+code:
+    for n = 1 to 10 do
+        writeline(n + '! = ' + fact(n)) .
+    end_for .
+end .

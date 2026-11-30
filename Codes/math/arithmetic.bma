@@ -1,0 +1,15 @@
+BMA_Pro: arithmetic .
+
+variable: a = integer, b = integer .
+
+code:
+    a = 10 .
+    b = 3 .
+    writeline('a = ' + a + ', b = ' + b) .
+    writeline('a + b = ' + (a + b)) .
+    writeline('a - b = ' + (a - b)) .
+    writeline('a * b = ' + (a * b)) .
+    writeline('a div b = ' + (a div b)) .
+    writeline('a mod b = ' + (a mod b)) .
+    writeline('a / b = ' + (a / b)) .
+end .

@@ -1,0 +1,27 @@
+BMA_Pro : test_ffi_windows .
+
+extern_lib : 'kernel32.dll' .
+extern : get_ticks() return integer from 'GetTickCount' stdcall .
+
+extern_lib : 'msvcrt.dll' .
+extern : c_malloc(size = integer) return pointer from 'malloc' cdecl .
+extern : c_free(ptr = pointer) return void from 'free' cdecl .
+
+variable : ptr = pointer , ticks = integer .
+code :
+    writeline('=== FFI Test (Windows) ===') .
+    writeline('') .
+    ticks = get_ticks() .
+    writeline('[1] GetTickCount = ' + ticks) .
+    ptr = c_malloc(1024) .
+    if ptr <> 0 then
+        writeline('[2] malloc(1024) = OK') .
+        c_free(ptr) .
+        writeline('[3] free = OK') .
+    else
+        writeline('[2] malloc failed') .
+    end_if .
+    writeline('') .
+    writeline('=== FFI WORKS ===') .
+    readLine .
+end .

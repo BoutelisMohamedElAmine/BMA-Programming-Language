@@ -1,0 +1,17 @@
+BMA_Pro : http_test .
+variable :
+            response = string .
+code :
+            writeline('=== Testing HTTP GET ===') .
+            writeline('Fetching https://httpbin.org/get ...') .
+
+            response = http_get('https://httpbin.org/get') .
+
+            writeline('Response received!') .
+            writeline('Length: ', length(response)) .
+            writeline('First 200 chars:') .
+            writeline(substring(response, 0, 200)) .
+
+            writeline('') .
+            writeline('HTTP works!') .
+end .

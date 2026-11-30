@@ -1,0 +1,25 @@
+BMA_Pro : json_test .
+variable :
+            response = string ,
+            origin = string ,
+            status = integer .
+code :
+            writeline('=== Fetching JSON ===') .
+            response = http_get('https://httpbin.org/get') .
+
+            if json_valid(response) then
+                        writeline('JSON is valid!') .
+            else
+                        writeline('Invalid JSON.') .
+            end_if .
+
+            origin = json_get(response, 'origin') .
+            writeline('Your IP address: ', origin) .
+
+            if json_has(response, 'headers.Host') then
+                        writeline('Host exists: ', json_get(response, 'headers.Host')) .
+            end_if .
+
+            status = length(response) .
+            writeline('Response length: ', status) .
+end .

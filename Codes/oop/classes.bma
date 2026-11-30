@@ -1,0 +1,22 @@
+BMA_Pro: classes_demo .
+
+class: Point .
+    x = real .
+    y = real .
+    function: init(px = real, py = real) .
+        self.x = px .
+        self.y = py .
+    end_func .
+    function: sum return real .
+        return self.x + self.y .
+    end_func .
+end_class .
+
+variable: p = Point .
+
+code:
+    p = Point.new(3.0, 4.0) .
+    writeline('p.x = ' + p.x) .
+    writeline('p.y = ' + p.y) .
+    writeline('p.sum = ' + p.sum) .
+end .

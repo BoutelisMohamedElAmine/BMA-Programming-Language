@@ -1,0 +1,118 @@
+// ═══════════════════════════════════════════════════════════════
+// All OOP Features Test — BMA 3.2
+// ═══════════════════════════════════════════════════════════════
+
+BMA_Pro : all_oop .
+
+// ═══ Parent class with private field + constructor + static method ═══
+class : Animal .
+    name = string .
+    private age = integer .
+
+    function : init(n = string, a = integer) return void .
+        self.name = n .
+        self.age = a .
+    end_func .
+
+    function : speak() return string .
+        return '...' .
+    end_func .
+
+    function : describe() return string .
+        return self.name + ' (' + self.age + ' years)' .
+    end_func .
+
+    function : get_age() return integer .
+        return self.age .
+    end_func .
+
+    function : set_age(a = integer) return void .
+        self.age = a .
+    end_func .
+
+    static function : create_dog(n = string, a = integer) return Animal .
+        variable : d = Animal .
+        d.init(n, a) .
+        return d .
+    end_func .
+end_class .
+
+// ═══ Child class with inheritance + method override + overloading ═══
+class : Dog extends Animal .
+    breed = string .
+
+    function : init(n = string, a = integer, b = string) return void .
+        self.name = n .
+        self.set_age(a) .
+        self.breed = b .
+    end_func .
+
+    function : speak() return string .
+        return 'Woof! I am ' + self.name .
+    end_func .
+
+    function : speak(loud = boolean) return string .
+        if loud then
+            return 'WOOF WOOF!!!' .
+        end_if .
+        return 'woof' .
+    end_func .
+end_class .
+
+variable :
+    generic = Animal ,
+    dog = Dog ,
+    dog2 = Dog .
+
+code :
+    writeline('═══════════════════════════════════════════') .
+    writeline('  BMA OOP — Full Feature Test') .
+    writeline('═══════════════════════════════════════════') .
+    writeline('') .
+
+    // ═══ 1. Constructors ═══
+    writeline('[1] Constructors') .
+    generic = Animal.new('Rex', 5) .
+    writeline('    generic = ', generic.describe()) .
+    writeline('') .
+
+    // ═══ 2. Inheritance ═══
+    writeline('[2] Inheritance') .
+    dog = Dog.new('Buddy', 3, 'Labrador') .
+    writeline('    dog name: ', dog.name) .
+    writeline('    dog breed: ', dog.breed) .
+    writeline('    dog age: ', dog.get_age()) .
+    writeline('    describe: ', dog.describe()) .
+    writeline('') .
+
+    // ═══ 3. Static methods ═══
+    writeline('[3] Static methods') .
+    dog2 = Animal.create_dog('Max', 4) .
+    writeline('    static created: ', dog2.describe()) .
+    writeline('') .
+
+    // ═══ 4. Private fields ═══
+    writeline('[4] Private fields') .
+    writeline('    Calling get_age() (allowed): ', dog.get_age()) .
+    // dog.age = 10 .   ← This would FAIL: private field
+    // writeline(dog.age) .  ← This would FAIL: private field
+    writeline('    (Attempting to access dog.age directly would be a compile-time error)') .
+    writeline('') .
+
+    // ═══ 5. Method Overloading ═══
+    writeline('[5] Method Overloading') .
+    writeline('    dog.speak() = ', dog.speak()) .
+    writeline('    dog.speak(true) = ', dog.speak(true)) .
+    writeline('    dog.speak(false) = ', dog.speak(false)) .
+    writeline('') .
+
+    // ═══ 6. Virtual Dispatch (override) ═══
+    writeline('[6] Method Override') .
+    writeline('    generic.speak() = ', generic.speak()) .
+    writeline('    dog.speak() = ', dog.speak()) .
+    writeline('') .
+
+    writeline('═══════════════════════════════════════════') .
+    writeline('  All OOP features working!') .
+    writeline('═══════════════════════════════════════════') .
+end .

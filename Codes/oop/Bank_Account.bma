@@ -1,0 +1,71 @@
+// ═══════════════════════════════════════════════════════════════
+// Bank Account — Real OOP Test
+// ═══════════════════════════════════════════════════════════════
+
+BMA_Pro : bank_test .
+
+class : BankAccount .
+    owner = string .
+    balance = real .
+    transaction_count = integer .
+
+    function : deposit(amount = real) return void .
+        self.balance = self.balance + amount .
+        self.transaction_count = self.transaction_count + 1 .
+    end_func .
+
+    function : withdraw(amount = real) return boolean .
+        if amount > self.balance then
+            return false .
+        end_if .
+        self.balance = self.balance - amount .
+        self.transaction_count = self.transaction_count + 1 .
+        return true .
+    end_func .
+
+    function : get_balance() return real .
+        return self.balance .
+    end_func .
+
+    function : get_owner() return string .
+        return self.owner .
+    end_func .
+
+    function : summary() return string .
+        return self.owner + ': ' + self.balance + ' DZD (' + self.transaction_count + ' transactions)' .
+    end_func .
+end_class .
+
+variable :
+    acc = BankAccount ,
+    ok = boolean .
+
+code :
+    acc.owner = 'Boutelis Mohamed El Amine' .
+
+    writeline('=== Bank Account Test ===') .
+    writeline('') .
+
+    writeline('Initial: ', acc.summary()) .
+
+    acc.deposit(1000.0) .
+    writeline('After +1000: ', acc.summary()) .
+
+    acc.deposit(500.0) .
+    writeline('After +500:  ', acc.summary()) .
+
+    ok = acc.withdraw(300.0) .
+    if ok then
+        writeline('Withdrew 300: ', acc.summary()) .
+    end_if .
+
+    ok = acc.withdraw(5000.0) .
+    if ok then
+        writeline('Withdrew 5000: ', acc.summary()) .
+    else
+        writeline('Withdraw 5000: REJECTED (insufficient funds)') .
+    end_if .
+
+    writeline('') .
+    writeline('Final balance: ', acc.get_balance(), ' DZD') .
+end .

@@ -1,0 +1,69 @@
+// ═══════════════════════════════════════════════════════════════
+// Methods Test — BMA 3.1
+// ═══════════════════════════════════════════════════════════════
+
+BMA_Pro : methods_test .
+
+class : Person .
+    name = string .
+    age = integer .
+
+    function : greet() return string .
+        return 'Hello, I am ' + self.name + '!' .
+    end_func .
+
+    function : is_adult() return boolean .
+        return self.age >= 18 .
+    end_func .
+
+    function : birthday() return void .
+        self.age = self.age + 1 .
+    end_func .
+
+    function : greet_other(other = Person) return string .
+        return 'Hi ' + other.name + ', I am ' + self.name .
+    end_func .
+end_class .
+
+variable :
+    alice = Person ,
+    bob = Person .
+
+code :
+    writeline('=== Methods Test ===') .
+    writeline('') .
+
+    alice.name = 'Alice' .
+    alice.age = 25 .
+
+    bob.name = 'Bob' .
+    bob.age = 17 .
+
+    writeline('--- Greetings ---') .
+    writeline(alice.greet()) .
+    writeline(bob.greet()) .
+    writeline('') .
+
+    writeline('--- Adult Check ---') .
+    if alice.is_adult() then
+        writeline(alice.name, ' is an adult') .
+    else
+        writeline(alice.name, ' is a minor') .
+    end_if .
+
+    if bob.is_adult() then
+        writeline(bob.name, ' is an adult') .
+    else
+        writeline(bob.name, ' is a minor') .
+    end_if .
+    writeline('') .
+
+    writeline('--- Birthday ---') .
+    writeline('Before: ' + alice.name + ' is ' + alice.age + ' years old') .
+    alice.birthday() .
+    writeline('After:  ' + alice.name + ' is ' + alice.age + ' years old') .
+    writeline('') .
+
+    writeline('--- Method with Argument ---') .
+    writeline(alice.greet_other(bob)) .
+end .

@@ -1,8 +1,7 @@
-BMA_Pro : hello .
-variable : x = integer , name = string .
-code :
-    x = 42 .
-    name = 'BMA' .
-    writeline('Hello from BMA C!') .
-    writeline(x) .
-end .
+BMA_Pro: hello .
+
+code:
+    writeline('Hello, World!') .
+    writeline('Marhaba, BMA!') .
+    writeline('Bienvenue en BMA 3.3!') .
+end . 

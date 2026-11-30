@@ -1,0 +1,17 @@
+BMA_Pro: hello_gui .
+
+variable: form = integer, lbl = integer, btn = integer, count = integer .
+
+function: on_click() return void .
+    count = count + 1 .
+    vcl_set_text(lbl, 'Clicks: ' + count) .
+end_func .
+
+code:
+    count = 0 .
+    form = vcl_create_form('BMA VCL Demo', 400, 250) .
+    lbl = vcl_add_label(form, 'Clicks: 0', 100, 40, 200, 30) .
+    btn = vcl_add_button(form, 'Click Me', 100, 100, 200, 40) .
+    vcl_on_click(btn, 'on_click') .
+    vcl_run(form) .
+end .

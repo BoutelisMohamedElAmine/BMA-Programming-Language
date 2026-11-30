@@ -1,0 +1,28 @@
+BMA_Pro: control_flow .
+
+variable: n = integer, total = integer .
+
+code:
+    n = 10 .
+    if n > 5 then
+        writeline('n > 5') .
+    else
+        writeline('n <= 5') .
+    end_if .
+    total = 0 .
+    n = 1 .
+    while n <= 5 do
+        total = total + n .
+        n = n + 1 .
+    end_while .
+    writeline('Sum 1..5 = ' + total) .
+    for i = 1 to 5 do
+        writeline('i = ' + i) .
+    end_for .
+    for i = 1 to 10 do
+        if i == 5 then
+            break .
+        end_if .
+        writeline('loop: ' + i) .
+    end_for .
+end .

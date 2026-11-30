@@ -1,0 +1,14 @@
+BMA_Pro: variables .
+
+variable: age = integer, name = string, height = real, ok = boolean .
+
+code:
+    age = 25 .
+    name = 'Ahmed' .
+    height = 1.75 .  
+    ok = true .           
+    writeline('Name: ' + name) .
+    writeline('Age: ' + age) . 
+    writeline('Height: ' + height) .
+    writeline('OK: ' + ok) .
+end .

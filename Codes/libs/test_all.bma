@@ -1,0 +1,35 @@
+BMA_Pro : test_libs .
+library : math , strings , json .
+
+variable :
+            r = real ,
+            n = integer ,
+            s = string ,
+            j = string .
+
+code :
+            writeline('=== Math ===') .
+            writeline('sqrt(16) = ', sqrt(16.0)) .
+            writeline('sin(0) = ', sin(0.0)) .
+            writeline('gcd(48, 18) = ', gcd(48, 18)) .
+            writeline('factorial(5) = ', factorial(5)) .
+            writeline('fibonacci(10) = ', fibonacci(10)) .
+            writeline('') .
+
+            writeline('=== Strings ===') .
+            s = '  Hello BMA  ' .
+            writeline('Original: [', s, ']') .
+            writeline('Trimmed: [', trim(s), ']') .
+            writeline('Upper: ', upper(trim(s))) .
+            writeline('Reverse: ', reverse('BMA')) .
+            writeline('Repeat: ', repeat('ab', 3)) .
+            writeline('') .
+
+            writeline('=== JSON ===') .
+            j = '{"name":"Ali","age":25,"admin":true}' .
+            if json_valid(j) then
+                        writeline('Name: ', json_get(j, 'name')) .
+                        writeline('Age: ', json_get_int(j, 'age')) .
+                        writeline('Admin: ', json_get_bool(j, 'admin')) .
+            end_if .
+end .
